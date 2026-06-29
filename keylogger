@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Żart</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: #00ff00;
+        font-family: Consolas, monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    #terminal {
+        white-space: pre-line;
+        font-size: 20px;
+        text-align: left;
+    }
+
+    #prank {
+        display: none;
+        text-align: center;
+        color: white;
+        font-size: 35px;
+    }
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<div id="prank">
+    <br><br>
+    PRZENOSZENIE DANYCH<br>
+    ZAKOŃCZONE. 
+</div>
+
+<script>
+const lines = [
+    "Łączenie...",
+    "Skanowanie systemu...",
+    "Wczytywanie danych...",
+    "Analiza zakończona.",
+    "",
+    "..."
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+const interval = setInterval(() => {
+    if (i < lines.length) {
+        terminal.innerHTML += lines[i] + "\n";
+        i++;
+    } else {
+        clearInterval(interval);
+    }
+}, 400);
+
+setTimeout(() => {
+    document.getElementById("terminal").style.display = "none";
+    document.getElementById("prank").style.display = "block";
+}, 3000);
+</script>
+
+</body>
+</html>
